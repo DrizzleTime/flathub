@@ -1,0 +1,31 @@
+# Flatpak manifest for the Linux program. All game assets use downloaded resource packs.
+app-id: net.niantou.dokemon
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: dokemon
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+modules:
+  - name: dokemon
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 dokemon.x86_64 /app/bin/dokemon
+      - install -Dm644 dokemon.pck /app/bin/dokemon.pck
+      - install -Dm644 net.niantou.dokemon.desktop /app/share/applications/net.niantou.dokemon.desktop
+      - install -Dm644 net.niantou.dokemon.metainfo.xml /app/share/metainfo/net.niantou.dokemon.metainfo.xml
+      - install -Dm644 net.niantou.dokemon.png /app/share/icons/hicolor/512x512/apps/net.niantou.dokemon.png
+      - install -Dm644 licenses/Godot.txt /app/share/licenses/net.niantou.dokemon/Godot.txt
+      - install -Dm644 licenses/Godot-components.txt /app/share/licenses/net.niantou.dokemon/Godot-components.txt
+      - install -Dm644 licenses/NotoSansCJK.txt /app/share/licenses/net.niantou.dokemon/NotoSansCJK.txt
+      - install -Dm644 licenses/FusionPixel-LICENSE.txt /app/share/licenses/net.niantou.dokemon/FusionPixel-LICENSE.txt
+    sources:
+      - type: archive
+        url: https://cdn.niantou.net/linux/dokemon/20261229-a98bfa/dokemon-20261229-a98bfa-x86_64-2f4f0f050f34.tar.gz
+        sha256: 2f4f0f050f342e4959cfc644bf7e79b2b49230db74539e6c41eaee84298fb095
+        strip-components: 1
